@@ -47,6 +47,21 @@ The test set contained 120 reviews.
 |---|---:|---:|
 | Theme classification | 83.33% | **85.83%** |
 | Sentiment classification | 91.67% | **92.50%** |
+## 4.1 Processing Time and Monetary Cost
+
+Both approaches were benchmarked locally using the same set of 1,000 review texts. Training was performed on the 600 labelled reviews.
+
+| Metric | Word TF-IDF | Word + Character TF-IDF |
+|---|---:|---:|
+| Training time | 0.1049 seconds | 0.2504 seconds |
+| Prediction time for 1,000 reviews | 0.0120 seconds | 0.0836 seconds |
+| Monetary cost for 1,000 reviews | $0 | $0 |
+
+Both approaches use local open-source Python libraries and do not require paid API calls. Therefore, their direct software/API processing cost is $0.
+
+The combined model takes longer to train and predict because it processes both word-level and character-level features. However, it achieves better theme and sentiment accuracy, making the additional processing time a reasonable trade-off for this project.
+
+*Note: Processing times are from one local benchmark run and may vary depending on hardware and system load. They measure prediction time separately from initial model training.*
 
 ### Analysis
 
